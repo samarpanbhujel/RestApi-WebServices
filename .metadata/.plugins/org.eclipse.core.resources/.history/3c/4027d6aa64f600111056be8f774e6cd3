@@ -1,0 +1,39 @@
+package com.samarpan.demorest2;
+
+import java.sql.*;
+
+public class StudentRepository {
+	Connection con=null;
+	
+	public StudentRepository() {
+		try {
+			Class.forName("com.mysql.cj.jdbc.Driver");
+			String url="jdbc:mysql://localhost:3306/students";
+			String user="root";
+			String pass="";
+			con=DriverManager.getConnection(url,user,pass);
+		} catch (ClassNotFoundException e) {
+			e.printStackTrace();
+		} catch (SQLException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		
+	}
+	public List<Student> getStudents() {
+		return students;
+	}
+	public Student getStudent(int id) {
+		for (Student s:students) {
+			if (s.getId()==id) {
+				return s;
+			}
+		}
+		return null;
+	}
+	public void create(Student s1) {
+		System.out.println(s1);
+		students.add(s1);
+		
+	}
+}

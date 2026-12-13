@@ -1,0 +1,11 @@
+package com.samarpan.demorest2;
+
+import java.util.List;
+
+public class StudentRepository {
+	List<Student> students;
+	
+	public StudentRepository() {
+		
+	}
+}

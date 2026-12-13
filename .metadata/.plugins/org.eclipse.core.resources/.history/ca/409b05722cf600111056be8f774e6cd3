@@ -1,0 +1,26 @@
+package com.samarpan.demorest2;
+
+import java.util.List;
+
+import jakarta.ws.rs.GET;
+import jakarta.ws.rs.Path;
+import jakarta.ws.rs.Produces;
+import jakarta.ws.rs.core.MediaType;
+
+@Path("students")
+public class StudentResource {
+	StudentRepository repo=new StudentRepository();
+	@GET
+	@Produces(MediaType.APPLICATION_XML)
+	public Student getStudent() {
+		System.out.println("getStudents called...");
+		
+		return repo.getStudent(2);
+	}
+	
+	public Student createStudent(Student s) {
+		System.out.println("createStudent called...");
+		return s;
+	}
+	
+}

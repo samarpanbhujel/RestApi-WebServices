@@ -1,0 +1,40 @@
+package com.samarpan.demorest2;
+
+import java.util.List;
+
+import jakarta.websocket.server.PathParam;
+import jakarta.ws.rs.GET;
+import jakarta.ws.rs.POST;
+import jakarta.ws.rs.Path;
+import jakarta.ws.rs.Produces;
+import jakarta.ws.rs.core.MediaType;
+
+@Path("students")
+public class StudentResource {
+	StudentRepository repo=new StudentRepository();
+	@GET
+	@Produces(MediaType.APPLICATION_XML)
+	public List<Student> getStudents() {
+		System.out.println("getStudents called...");
+		System.out.println(repo.getStudents());
+		
+		return repo.getStudents();
+	}
+	
+	@GET
+	@Path("student/{Id}")
+	@Produces(MediaType.APPLICATION_XML)
+	public Student getStudent(@PathParam("Id") int Id) {
+		System.out.println(repo.getStudent(Id));
+		return repo.getStudent(Id);
+	}
+	
+	@POST
+	@Path("student")
+	public Student createStudent(Student s1) {
+		System.out.println("createStudent called...");
+		repo.create(s1);
+		return s1;
+	}
+	
+}

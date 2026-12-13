@@ -1,0 +1,8 @@
+package com.samarpan.demorest2;
+
+import jakarta.ws.rs.Path;
+
+@Path("student")
+public class StudentResource {
+	
+}

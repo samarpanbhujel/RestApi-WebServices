@@ -1,0 +1,25 @@
+package com.samarpan.demorest2;
+
+import jakarta.ws.rs.GET;
+import jakarta.ws.rs.Path;
+import jakarta.ws.rs.Produces;
+import jakarta.ws.rs.core.MediaType;
+
+@Path("student")
+public class StudentResource {
+	
+	@GET
+	@Produces(MediaType.APPLICATION_XML)
+	public Student getStudent() {
+		System.out.println("getStudents called...");
+		Student s1=new Student();
+		s1.setName("Samarpan Bhujel");
+		s1.setAge(18);
+		
+		Student s2=new Student();
+		s2.setName("Samira Bhujel");
+		s2.setAge(13);
+		return s;
+	}
+	
+}
